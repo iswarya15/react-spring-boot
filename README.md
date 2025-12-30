@@ -26,3 +26,26 @@ This makes _JSON (or other data) the default response_ for all methods in the co
 * Use `@RequestBody` when data is _sent in the HTTP request body_, usually as JSON, **to create or update a resource**.
 
 * `@PathVariable` is used to read values from the URL path, while `@RequestBody` is used to read JSON data sent in the HTTP request body.
+
+```
+public List<JobPost> 
+findByTitleContainingOrDescriptionContaining(String title, String description);
+```
+
+👉 It fetches all JobPost records where:
+
+* title contains the given text
+OR
+
+* description contains the given text
+
+🔹 How Spring Data JPA understands this
+
+Spring parses the method name:
+
+* findBy &rarr; Start of query
+* Title &rarr; Entity field
+* Containing &rarr;	LIKE %value%
+* Or &rarr;	Logical OR
+* Description &rarr;	Entity field
+* Containing &rarr;	LIKE %value%
