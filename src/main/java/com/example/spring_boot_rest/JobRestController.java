@@ -25,6 +25,11 @@ public class JobRestController {
         return service.getJob(id);
     }
 
+    @GetMapping("jobPost/keyword/{keyword}")
+    public List<JobPost> getJobsByKeyword(@PathVariable("keyword") String keyword) {
+        return service.search(keyword);
+    }
+
     @PostMapping("jobPost")
     public void addJob(@RequestBody JobPost jobPost) {
         service.addJob(jobPost);
@@ -40,5 +45,11 @@ public class JobRestController {
     public String deleteJob(@PathVariable int id) {
         service.deleteJob(id);
         return "Job has been deleted";
+    }
+
+    @GetMapping("load")
+    public String loadData() {
+        service.load();
+        return "success";
     }
 }
